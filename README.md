@@ -30,7 +30,7 @@ O projecto tem como objectivo centralizar as actividades dos coordenadores de tu
 ## Links do Projecto
 
 - **Repositório GitHub:** página actual do projecto (público)
-- **Quadro Kanban (GitHub Projects):** a ligar após criação na Sprint 1 (21/12/2026)
+      https://github.com/users/Mario-Joao/projects/4
 - **Acordo de trabalho e processo ágil:** `processo.md` (a adicionar na Sprint 1)
 - **Aplicação publicada online:** a actualizar após publicação (opcional)
 
