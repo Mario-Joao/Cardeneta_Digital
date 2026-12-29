@@ -15,16 +15,15 @@
 ```mermaid
 erDiagram
   CURSOS ||--o{ TURMAS : tem
-    TURNOS ||--o{ TURMAS : tem
-      TURMAS ||--o{ ALUNOS : tem
-        UTILIZADORES ||--o{ OCORRENCIAS : regista
-          OCORRENCIAS ||--o{ OCORRENCIA_ALUNO : envolve
-            ALUNOS ||--o{ OCORRENCIA_ALUNO : participa
-            ```
+  TURNOS ||--o{ TURMAS : tem
+  TURMAS ||--o{ ALUNOS : tem
+  UTILIZADORES ||--o{ OCORRENCIAS : regista
+  OCORRENCIAS ||--o{ OCORRENCIA_ALUNO : envolve
+  ALUNOS ||--o{ OCORRENCIA_ALUNO : participa
+```
 
-            ## Decisões
+## Decisões
 
-            - O turno do aluno obtém-se através da turma.
-            - Não se apaga um aluno que tenha ocorrências.
-            - O servidor tem de exigir pelo menos um aluno por ocorrência e gravar tudo na mesma transacção.
-            
+- O turno do aluno obtém-se através da turma.
+- Não se apaga um aluno que tenha ocorrências.
+- O servidor tem de exigir pelo menos um aluno por ocorrência e gravar tudo na mesma transacção.
