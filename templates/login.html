@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block corpo %}
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Email <input type="email" name="email" required></label>
+<label>Palavra-passe <input type="password" name="senha" required></label>
+<button>Entrar</button></form>
+{% endblock %}

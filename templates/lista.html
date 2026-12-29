@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block corpo %}
+<nav>{% for t in ['alunos','turmas','cursos','turnos'] %}<a href="{{ url_for('listar', tabela=t) }}">{{ t|capitalize }}</a> {% endfor %}</nav>
+<h2>{{ tabela|capitalize }}</h2>
+{% if tabela == 'alunos' %}
+<form method="get" action="{{ url_for('listar', tabela='alunos') }}">
+<label>Nome <input name="nome" value="{{ request.args.nome }}"></label>
+<label>N.º de processo <input name="numero_processo" value="{{ request.args.numero_processo }}"></label>
+{% for campo, t in [('turma_id','turmas'), ('turno_id','turnos')] %}
+<label>{{ t|capitalize }} <select name="{{ campo }}"><option value="">Todos</option>
+{% for o in opcoes[t] %}<option value="{{ o.id }}" {% if request.args.get(campo) == o.id|string %}selected{% endif %}>{{ o.nome }}</option>{% endfor %}</select></label>
+{% endfor %}<button>Pesquisar</button></form>
+{% endif %}
+<ul>{% for l in linhas %}<li>{% if tabela == 'alunos' %}{{ l.numero_processo }} – {% endif %}{{ l.nome }}
+{% if pode_editar %}<a href="{{ url_for('listar', tabela=tabela, id=l.id) }}">Editar</a>
+<form method="post" action="{{ url_for('eliminar', tabela=tabela, id=l.id) }}" style="display:inline"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Eliminar</button></form>{% endif %}
+</li>{% else %}<li>Sem registos.</li>{% endfor %}</ul>
+{% if pode_editar %}
+<h3>{{ 'Editar' if item else 'Novo' }}</h3>
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+{% for c, rotulo, ref in campos %}<label>{{ rotulo }}
+{% if ref %}<select name="{{ c }}" required>{% for o in opcoes[ref] %}<option value="{{ o.id }}" {% if item and item[c] == o.id %}selected{% endif %}>{{ o.nome }}</option>{% endfor %}</select>
+{% else %}<input name="{{ c }}" value="{{ item[c] if item else '' }}" required>{% endif %}</label>{% endfor %}
+<button>Guardar</button></form>
+{% endif %}
+<form method="post" action="{{ url_for('sair') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Sair</button></form>
+{% endblock %}

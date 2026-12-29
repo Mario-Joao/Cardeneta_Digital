@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderneta Digital</title>
+<style>body{font-family:sans-serif;max-width:40rem;margin:auto;padding:1rem}label{display:block;margin:.5rem 0}input,select,button{font:inherit;padding:.3rem}li{margin:.5rem 0}</style>
+<h1>Caderneta Digital</h1>
+{% for m in get_flashed_messages() %}<p role="alert">{{ m }}</p>{% endfor %}
+{% block corpo %}{% endblock %}
+</html>
