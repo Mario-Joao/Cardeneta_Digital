@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block corpo %}
+<h2>{{ o.tipo }} ({{ o.estado }})</h2>
+<p>{{ o.descricao }}</p>
+<p><strong>Testemunhas:</strong> {{ o.testemunhas or '—' }}</p>
+<h3>Alunos envolvidos</h3>
+<ul>{% for a in alunos %}<li>{{ a.numero_processo }} – {{ a.nome }} ({{ a.turma }})</li>{% endfor %}</ul>
+{% if pode_editar %}<p><a href="{{ url_for('ocorrencias.formulario', id=o.id) }}">Editar</a></p>
+<form method="post" action="{{ url_for('ocorrencias.eliminar', id=o.id) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Eliminar</button></form>{% endif %}
+<p><a href="{{ url_for('ocorrencias.lista') }}">Voltar</a></p>
+{% endblock %}

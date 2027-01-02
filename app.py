@@ -1,13 +1,16 @@
 import os, secrets
-from functools import wraps
 import click, psycopg
-from psycopg.rows import dict_row
 from flask import Flask, g, session, request, redirect, url_for, render_template, abort, flash
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
-ESCRITA = {"Administrador", "Coordenador"}
+
+from comum import ESCRITA, db, fechar, login_obrigatorio
+from ocorrencias import bp as ocorrencias_bp
+
+app.teardown_appcontext(fechar)
+app.register_blueprint(ocorrencias_bp)
 
 # tabela -> [(campo, rótulo, tabela de referência)]
 CAMPOS = {
@@ -19,31 +22,11 @@ CAMPOS = {
                ("turma_id", "Turma", "turmas")],
 }
 
-def db():
-    if "db" not in g:
-        g.db = psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row, autocommit=True)
-    return g.db
-
-@app.teardown_appcontext
-def fechar(_):
-    if "db" in g:
-        g.pop("db").close()
-
 @app.before_request
 def csrf():
     session.setdefault("csrf", secrets.token_hex(16))
     if request.method == "POST" and request.form.get("csrf") != session["csrf"]:
         abort(400)
-
-def login_obrigatorio(f):
-    @wraps(f)
-    def interno(*a, **k):
-        if "uid" not in session:
-            return redirect(url_for("login"))
-        if request.method == "POST" and session["perfil"] not in ESCRITA:
-            abort(403)
-        return f(*a, **k)
-    return interno
 
 @app.route("/login", methods=["GET", "POST"])
 def login():

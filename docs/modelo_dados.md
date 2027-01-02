@@ -27,3 +27,12 @@ erDiagram
 - O turno do aluno obtém-se através da turma.
 - Não se apaga um aluno que tenha ocorrências.
 - O servidor tem de exigir pelo menos um aluno por ocorrência e gravar tudo na mesma transacção.
+
+## Rotas das ocorrências (Issue #4)
+
+| Rota | Função | Perfis |
+| --- | --- | --- |
+| `GET /ocorrencias?estado=&tipo=&data=&aluno_id=&turma_id=` | Listar e filtrar | Todos |
+| `GET /ocorrencias/<id>` | Detalhe, com alunos e testemunhas | Todos |
+| `GET, POST /ocorrencias/nova` e `/ocorrencias/<id>/editar` | Registar e editar | Administrador, Coordenador |
+| `POST /ocorrencias/<id>/eliminar` | Eliminar | Administrador, Coordenador |

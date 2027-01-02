@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block corpo %}
+<h2>Ocorrências</h2>
+{% if pode_editar %}<p><a href="{{ url_for('ocorrencias.formulario') }}">Nova ocorrência</a></p>{% endif %}
+<form method="get">
+<label>Estado <select name="estado"><option value="">Todos</option>
+{% for e in estados %}<option {% if request.args.estado == e %}selected{% endif %}>{{ e }}</option>{% endfor %}</select></label>
+<label>Tipo <select name="tipo"><option value="">Todos</option>
+{% for t in tipos %}<option {% if request.args.tipo == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+<label>Data <input type="date" name="data" value="{{ request.args.data }}"></label>
+<label>Aluno <select name="aluno_id"><option value="">Todos</option>
+{% for a in alunos %}<option value="{{ a.id }}" {% if request.args.aluno_id == a.id|string %}selected{% endif %}>{{ a.nome }}</option>{% endfor %}</select></label>
+<label>Turma <select name="turma_id"><option value="">Todas</option>
+{% for t in turmas %}<option value="{{ t.id }}" {% if request.args.turma_id == t.id|string %}selected{% endif %}>{{ t.nome }}</option>{% endfor %}</select></label>
+<button>Pesquisar</button></form>
+<ul>{% for o in linhas %}<li><a href="{{ url_for('ocorrencias.detalhe', id=o.id) }}">{{ o.quando }} – {{ o.tipo }} ({{ o.estado }})</a></li>
+{% else %}<li>Sem registos.</li>{% endfor %}</ul>
+<p><a href="{{ url_for('listar', tabela='alunos') }}">Voltar aos alunos</a></p>
+{% endblock %}
