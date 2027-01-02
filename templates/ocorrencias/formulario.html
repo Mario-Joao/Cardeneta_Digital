@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block corpo %}
+<h2>{{ 'Editar' if item else 'Nova' }} ocorrência</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Tipo <select name="tipo" required>{% for t in tipos %}<option {% if dados.get('tipo') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+<label>Estado <select name="estado" required>{% for e in estados %}<option {% if dados.get('estado') == e %}selected{% endif %}>{{ e }}</option>{% endfor %}</select></label>
+<label>Data e hora <input type="datetime-local" name="data_hora" value="{{ dados.get('data_hora', '') }}" required></label>
+<label>Descrição <textarea name="descricao" required>{{ dados.get('descricao', '') }}</textarea></label>
+<label>Testemunhas <input name="testemunhas" value="{{ dados.get('testemunhas') or '' }}"></label>
+<fieldset><legend>Alunos envolvidos (pelo menos um)</legend>
+{% for a in alunos %}<label><input type="checkbox" name="aluno_ids" value="{{ a.id }}" {% if a.id in marcados %}checked{% endif %}> {{ a.numero_processo }} – {{ a.nome }}</label>{% endfor %}
+</fieldset>
+<button>Guardar</button></form>
+<p><a href="{{ url_for('ocorrencias.lista') }}">Cancelar</a></p>
+{% endblock %}
